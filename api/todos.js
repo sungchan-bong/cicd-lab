@@ -4,6 +4,6 @@ const todos = [
   { id: 3, title: '책 읽기', done: false },
 ];
 
-const left = (list) => list.filter((t) => !t.done).length;
+const left = (list) => list.filter((t) => t.done).length;
 
 module.exports = { todos, left };
