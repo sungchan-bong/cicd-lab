@@ -50,7 +50,6 @@ jobs:
           docker build -t app --build-arg "APP_VERSION=${GITHUB_SHA::7}" \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" api
       - name: image 켜 보기
-        if: false
         run: |
           docker run -d --name app -p 8080:8080 app
           curl -fsS --retry 10 --retry-delay 1 --retry-all-errors localhost:8080/healthz || { docker logs app; exit 1; }
